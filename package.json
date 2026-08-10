@@ -1,0 +1,15 @@
+{
+  "name": "notes-application",
+  "version": "1.0.0",
+  "description": "A responsive digital notebook built for the take-home mini project.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["notes", "local-storage", "javascript", "node", "express"],
+  "license": "MIT",
+  "dependencies": {
+    "express": "^5.1.0"
+  }
+}

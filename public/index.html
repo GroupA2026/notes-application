@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Simple digital notebook using browser Local Storage">
+  <title>My Notes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">N</div>
+      <div>
+        <h1>My Notes</h1>
+        <p>Digital Notebook</p>
+      </div>
+    </div>
+    <button id="newNoteBtn" class="btn btn-primary" type="button">+ New Note</button>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">PERSONAL NOTEBOOK</p>
+        <h2>Capture your ideas.</h2>
+        <p class="hero-text">Create, edit, search and organize your notes. Your notes are saved automatically in this browser.</p>
+      </div>
+      <div class="note-count-card">
+        <span id="noteCount">0</span>
+        <small>Saved notes</small>
+      </div>
+    </section>
+
+    <section class="toolbar" aria-label="Note controls">
+      <div class="search-wrap">
+        <span class="search-icon">⌕</span>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search by title or keyword..."
+          aria-label="Search notes by title or keyword"
+        >
+      </div>
+      <button id="clearSearchBtn" class="btn btn-secondary" type="button" hidden>Clear</button>
+    </section>
+
+    <section id="notesGrid" class="notes-grid" aria-live="polite"></section>
+
+    <section id="emptyState" class="empty-state">
+      <div class="empty-icon">📝</div>
+      <h3>No notes yet</h3>
+      <p>Create your first note to get started.</p>
+      <button id="emptyNewNoteBtn" class="btn btn-primary" type="button">Create a Note</button>
+    </section>
+  </main>
+
+  <!-- Note modal -->
+  <div id="noteModal" class="modal-backdrop" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <div>
+          <p class="eyebrow">NOTE EDITOR</p>
+          <h2 id="modalTitle">Create New Note</h2>
+        </div>
+        <button id="closeModalBtn" class="icon-btn" type="button" aria-label="Close">×</button>
+      </div>
+
+      <form id="noteForm">
+        <input id="noteId" type="hidden">
+
+        <label for="noteTitle">Title</label>
+        <input
+          id="noteTitle"
+          type="text"
+          maxlength="100"
+          placeholder="Enter note title"
+          autocomplete="off"
+        >
+
+        <label for="noteContent">Content</label>
+        <textarea
+          id="noteContent"
+          rows="10"
+          maxlength="5000"
+          placeholder="Write your note here..."
+        ></textarea>
+
+        <p id="formError" class="form-error" role="alert"></p>
+
+        <div class="modal-actions">
+          <button id="cancelBtn" class="btn btn-secondary" type="button">Cancel</button>
+          <button class="btn btn-primary" type="submit">Save Note</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <footer>
+    <p>Notes Application • Take-Home Mini Project</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
